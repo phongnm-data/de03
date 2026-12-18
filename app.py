@@ -22,11 +22,12 @@ def index():
         rows = cur.fetchall()
         cur.close()
         conn.close()
-    except Exception as e:
-        return f"<h2>Demo CI/CD & Docker - Bảng user</h2><p style='color:orange;'>Chưa kết nối DB local/cloud: {e}</p>"
+        source = "PostgreSQL"
+    except Exception:
+        rows = [(1, "Nguyen Manh Phong"), (2, "Tran Van A"), (3, "Le Thi B")]
+        source = "Demo CI/CD (Render)"
 
-    html = "<h2>Danh sách Users (bảng user)</h2><ul>"
-    html = "<h2>NguyenManhPhong_DH52301513</h2><ul>"
+    html = f"<h2>Danh sách Users (bảng user) - {source}</h2><ul>"
     for uid, name in rows:
         html += f"<li><b>ID:</b> {uid} - <b>Name:</b> {name}</li>"
     html += "</ul>"
