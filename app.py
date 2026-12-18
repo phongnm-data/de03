@@ -33,7 +33,7 @@ def index():
         rows = DEMO_USERS
         source = "Demo CI/CD (Render)"
 
-    html = f"<h2>Danh sách Users (bảng user) - {source}</h2><ul>"
+    html = f"<h2>Danh sách Users (Ca2) - {source}</h2><ul>"
     for uid, name in rows:
         html += f"<li><b>ID:</b> {uid} - <b>Name:</b> {name}</li>"
     html += "</ul>"
