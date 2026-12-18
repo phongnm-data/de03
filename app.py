@@ -4,6 +4,12 @@ from flask import Flask, request, redirect
 
 app = Flask(__name__)
 
+DEMO_USERS = [
+    (1, "Nguyen Manh Phong"),
+    (2, "Tran Van A"),
+    (3, "Le Thi B"),
+]
+
 def get_db_connection():
     return psycopg2.connect(
         host=os.environ.get("DB_HOST", "db"),
@@ -24,7 +30,7 @@ def index():
         conn.close()
         source = "PostgreSQL"
     except Exception:
-        rows = [(1, "Nguyen Manh Phong"), (2, "Tran Van A"), (3, "Le Thi B")]
+        rows = DEMO_USERS
         source = "Demo CI/CD (Render)"
 
     html = f"<h2>Danh sách Users (bảng user) - {source}</h2><ul>"
@@ -43,12 +49,16 @@ def index():
 def add_user():
     name = request.form.get("name", "").strip()
     if name:
-        conn = get_db_connection()
-        cur = conn.cursor()
-        cur.execute('INSERT INTO "user" (name) VALUES (%s);', (name,))
-        conn.commit()
-        cur.close()
-        conn.close()
+        try:
+            conn = get_db_connection()
+            cur = conn.cursor()
+            cur.execute('INSERT INTO "user" (name) VALUES (%s);', (name,))
+            conn.commit()
+            cur.close()
+            conn.close()
+        except Exception:
+            new_id = len(DEMO_USERS) + 1
+            DEMO_USERS.append((new_id, name))
     return redirect("/")
 
 if __name__ == "__main__":
